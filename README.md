@@ -88,7 +88,7 @@ python Browser_main.py
 ### YOLO 验证码检测测试
 ```bash
 cd yolo_captcha
-python 验证码深度学习.py
+python yolo_predict_test.py
 ```
 
 ## 项目结构
@@ -104,7 +104,7 @@ browser-auto-captcha/
 │   ├── main.py                  # 自动登录 + 刷课（120行）
 │   └── captcha.jpg              # 验证码截图缓存
 ├── yolo_captcha/                # YOLO 验证码识别
-│   ├── 验证码深度学习.py          # YOLO 模型测试脚本（8行）
+│   ├── yolo_predict_test.py      # YOLO 模型测试脚本（8行）
 │   └── best.pt                  # YOLO 模型权重
 ├── headless_browser/            # 持久化浏览器自动化
 │   ├── Browser_main.py          # 百度 AI Studio 文件上传（50行）
