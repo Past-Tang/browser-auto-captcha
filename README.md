@@ -35,12 +35,12 @@ Browser Auto Captcha Solver 是一个基于 Playwright 的浏览器自动化与�
 
 ### 在线教育自动刷课
 - **海河教育平台** (`haihe.py`) -- 自动登录、展开课程列表、逐个播放视频、监控播放进度、处理人脸识别弹窗（自动点击摄像头按钮完成验证）
-- **山西继续教育** (`shanxi/main.py`) -- 自动登录（ddddocr 验证码识别）、遍历课程列表、自动开始/继续学习、视频播放处理
+- **山西继续教育** (`shanxi_education/main.py`) -- 自动登录（ddddocr 验证码识别）、遍历课程列表、自动开始/继续学习、视频播放处理
 
 ### 平台自动化
-- **西瓜视频创作者** (`西瓜视频.py`) -- 自动登录西瓜视频创作者平台，YOLO 滑块验证码识别，POP3 邮箱自动获取验证码
-- **百度 AI Studio** (`无头模拟/Browser_main.py`) -- 持久化浏览器上下文，自动上传竞赛提交文件，监控上传进度
-- **微信内嵌页面** (`2.py`) -- 模拟微信浏览器 User-Agent 和 Cookie 访问微信内嵌网页
+- **西瓜视频创作者** (`xigua_video_login.py`) -- 自动登录西瓜视频创作者平台，YOLO 滑块验证码识别，POP3 邮箱自动获取验证码
+- **百度 AI Studio** (`headless_browser/Browser_main.py`) -- 持久化浏览器上下文，自动上传竞赛提交文件，监控上传进度
+- **微信内嵌页面** (`wechat_browser.py`) -- 模拟微信浏览器 User-Agent 和 Cookie 访问微信内嵌网页
 
 ### 反检测配置
 - **禁用自动化标识** -- `--disable-blink-features=AutomationControlled`
@@ -70,24 +70,24 @@ python haihe.py
 
 ### 山西继续教育自动刷课
 ```bash
-cd shanxi
+cd shanxi_education
 python main.py
 ```
 
 ### 西瓜视频自动登录
 ```bash
-python 西瓜视频.py
+python xigua_video_login.py
 ```
 
 ### 百度 AI Studio 文件上传
 ```bash
-cd 无头模拟
+cd headless_browser
 python Browser_main.py
 ```
 
 ### YOLO 验证码检测测试
 ```bash
-cd yolo
+cd yolo_captcha
 python 验证码深度学习.py
 ```
 
@@ -96,19 +96,19 @@ python 验证码深度学习.py
 ```
 browser-auto-captcha/
 ├── haihe.py                     # 海河教育平台自动刷课（92行）
-├── 西瓜视频.py                   # 西瓜视频创作者平台自动登录（109行）
-├── 邮箱处理.py                   # POP3 邮箱验证码获取（13行）
-├── 2.py                         # 微信内嵌页面模拟（30行）
+├── xigua_video_login.py         # 西瓜视频创作者平台自动登录（109行）
+├── email_helper.py              # POP3 邮箱验证码获取（13行）
+├── wechat_browser.py            # 微信内嵌页面模拟（30行）
 ├── best.pt                      # YOLO 滑块验证码检测模型
-├── shanxi/                      # 山西继续教育
+├── shanxi_education/            # 山西继续教育
 │   ├── main.py                  # 自动登录 + 刷课（120行）
 │   └── captcha.jpg              # 验证码截图缓存
-├── yolo/                        # YOLO 验证码识别
+├── yolo_captcha/                # YOLO 验证码识别
 │   ├── 验证码深度学习.py          # YOLO 模型测试脚本（8行）
 │   └── best.pt                  # YOLO 模型权重
-├── 无头模拟/                     # 持久化浏览器自动化
+├── headless_browser/            # 持久化浏览器自动化
 │   ├── Browser_main.py          # 百度 AI Studio 文件上传（50行）
-│   └── 无头模拟.zip              # 打包文件
+│   └── headless_browser.zip     # 打包文件
 ├── assets/
 │   └── logo.svg                 # 项目 Logo
 ├── LICENSE                      # MIT 许可证
